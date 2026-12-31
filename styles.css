@@ -306,8 +306,8 @@ h1 { margin: 0 0 0.85rem; font-size: clamp(2.35rem, 4.8vw, 3.55rem); font-weight
   .gekka-stage { padding: 1.2rem; border-radius: 18px; }
   .linear-card { padding: 1.1rem; }
   .gekka-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gekka-header-row { gap: 0.85rem; }
-  .gekka-app-icon { width: 52px; height: 52px; border-radius: 13px; }
+  .gekka-header-row { gap: 0.75rem; }
+  .gekka-app-icon { display: none; }
   .footer-inner { flex-direction: column; text-align: center; }
   .footer-links { justify-content: center; }
 }
