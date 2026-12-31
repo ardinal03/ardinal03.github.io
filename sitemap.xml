@@ -4,4 +4,28 @@
     <loc>https://ardinal03.github.io/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://ardinal03.github.io/gekka/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ardinal03.github.io/aexdeck/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ardinal03.github.io/aexfan/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ardinal03.github.io/aexpack/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ardinal03.github.io/aextube/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ardinal03.github.io/aextv/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
