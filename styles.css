@@ -561,30 +561,6 @@ button:focus-visible,
   border-radius: 0;
 }
 
-.hero-stage-meta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  text-align: center;
-}
-
-.hero-stage-meta strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.stage-meta-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
-}
-
 /* Editorial Sections (Exact AEXDeck Left-Aligned Desktop) */
 .arch-section,
 .ecosystem-section,
@@ -1399,15 +1375,6 @@ button:focus-visible,
   .gekka-actions-row .btn,
   .footer-cta-actions .btn {
     width: 100%;
-  }
-
-  .hero-stage-meta {
-    font-size: 0.76rem;
-    line-height: 1.45;
-  }
-
-  .stage-meta-dot {
-    display: none;
   }
 
   .project-row {
