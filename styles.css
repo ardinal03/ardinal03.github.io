@@ -777,13 +777,6 @@ button:focus-visible,
   box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
 }
 
-.gekka-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.78rem;
-  margin-top: 1.5rem;
-}
-
 /* Linear Project Rows (AEXDeck Calm Specular Glass) */
 .project-list {
   display: flex;
@@ -1275,8 +1268,7 @@ button:focus-visible,
     margin-inline: auto;
   }
 
-  .hero-actions,
-  .gekka-actions-row {
+  .hero-actions {
     justify-content: center;
   }
 
@@ -1359,14 +1351,12 @@ button:focus-visible,
   }
 
   .hero-actions,
-  .gekka-actions-row,
   .footer-cta-actions {
     width: 100%;
     flex-direction: column;
   }
 
   .hero-actions .btn,
-  .gekka-actions-row .btn,
   .footer-cta-actions .btn {
     width: 100%;
   }
