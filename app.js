@@ -177,50 +177,103 @@
     });
   });
 
-  // Gradual scroll fade reveal + floating dock + bottom fade (Exact AEXDeck)
-  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
-  const floatingDock = document.getElementById('floating-dock');
-  const bottomFade = document.getElementById('viewport-bottom-fade');
+  // Fixed Floating Dock Visibility (Exact AEXDeck IntersectionObserver)
   const heroSection = document.querySelector('.hero');
   const footerSection = document.getElementById('site-footer');
+  const floatingDock = document.getElementById('floating-dock');
 
-  if (!prefersReducedMotion && revealEls.length) {
+  if (floatingDock && 'IntersectionObserver' in window && (heroSection || footerSection)) {
+    let heroVisible = Boolean(heroSection);
+    let footerVisible = false;
+
+    const syncDock = () => {
+      const visible = !heroVisible && !footerVisible;
+      floatingDock.classList.toggle('is-visible', visible);
+      floatingDock.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      floatingDock.inert = !visible;
+    };
+
+    const dockObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === heroSection) heroVisible = entry.isIntersecting;
+          else if (entry.target === footerSection) footerVisible = entry.isIntersecting;
+        });
+        syncDock();
+      },
+      { threshold: 0.08 }
+    );
+
+    if (heroSection) dockObserver.observe(heroSection);
+    if (footerSection) dockObserver.observe(footerSection);
+  }
+
+  // Navbar Scroll-Spy for Section Anchors (Exact AEXDeck)
+  if (navLinks && 'IntersectionObserver' in window) {
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navAnchors = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+
+    if (sections.length && navAnchors.length) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = `#${entry.target.id}`;
+            navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((s) => spy.observe(s));
+    }
+  }
+
+  // Gradual Scroll Fade Reveal & Soft Viewport Bottom Edge (Exact AEXDeck smoothstep + atBottom)
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  const bottomFade = document.getElementById('viewport-bottom-fade');
+
+  if (revealEls.length && !prefersReducedMotion) {
     document.documentElement.classList.add('js-reveal');
   }
 
-  let scrollRaf = null;
-  const updateScrollEffects = () => {
-    scrollRaf = null;
-    const vh = window.innerHeight || 800;
+  if (revealEls.length || bottomFade) {
+    let scrollRaf = null;
 
-    if (!prefersReducedMotion) {
-      revealEls.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const progress = Math.min(1, Math.max(0, (vh * 0.94 - r.top) / (vh * 0.24)));
-        el.style.setProperty('--reveal', progress.toFixed(3));
-      });
-    }
+    const updateScrollFade = () => {
+      scrollRaf = null;
+      const vh = window.innerHeight || 800;
+      const docHeight = document.documentElement.scrollHeight;
+      const atBottom = window.scrollY + vh >= docHeight - 24;
+      const canScroll = docHeight > vh + 32;
 
-    if (floatingDock && heroSection) {
-      const heroBottom = heroSection.getBoundingClientRect().bottom;
-      const footerTop = footerSection ? footerSection.getBoundingClientRect().top : Infinity;
-      const showDock = heroBottom < 120 && footerTop > vh * 0.72;
-      floatingDock.classList.toggle('is-visible', showDock);
-      floatingDock.setAttribute('aria-hidden', showDock ? 'false' : 'true');
-      if (showDock) floatingDock.removeAttribute('inert');
-      else floatingDock.setAttribute('inert', '');
-    }
+      if (bottomFade) {
+        bottomFade.classList.toggle('is-hidden', !canScroll || atBottom);
+      }
 
-    if (bottomFade) {
-      const nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 120;
-      bottomFade.classList.toggle('is-hidden', nearBottom);
-    }
-  };
+      if (!prefersReducedMotion && revealEls.length) {
+        const startY = vh * 0.98;
+        const endY = vh * 0.64;
+        const span = Math.max(1, startY - endY);
 
-  const onScroll = () => {
-    if (scrollRaf === null) scrollRaf = window.requestAnimationFrame(updateScrollEffects);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  updateScrollEffects();
+        revealEls.forEach((el) => {
+          if (atBottom) {
+            el.style.setProperty('--reveal', '1');
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          const raw = Math.max(0, Math.min(1, (startY - rect.top) / span));
+          const eased = raw * raw * (3 - 2 * raw);
+          el.style.setProperty('--reveal', eased.toFixed(3));
+        });
+      }
+    };
+
+    const onScroll = () => {
+      if (scrollRaf === null) scrollRaf = window.requestAnimationFrame(updateScrollFade);
+    };
+
+    updateScrollFade();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
 })();
